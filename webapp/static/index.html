@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合同智能审核系统 · Web 可视化界面</title>
+<link rel="icon" href="/static/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/static/logo.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- 启动遮罩：纯色背景 + 居中 logo → 淡出到主页面。
+     由前端脚本撤除；即使 JS 失效，样式表里的 splash-autohide 动画也会在 5 秒后兜底移除。
+     注意：本元素是覆盖层，不隐藏任何页面内容（无 opacity:0 / visibility:hidden）。 -->
+<div id="splash" class="splash" role="status" aria-label="正在加载合同智能审核系统">
+  <div class="splash-badge">
+    <img src="/static/logo.png" alt="合同智能审核系统" width="128" height="128">
+  </div>
+  <div class="splash-title">企业合同智能审核与风险预警系统</div>
+  <div class="splash-bar"><span></span></div>
+</div>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="/static/logo.png" alt="合同智能审核系统 logo" width="44" height="44">
+    <div>
+      <h1>合同智能审核系统</h1>
+      <p class="sub">上传 → 审核 → 标注反馈 → 导出报告</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="mode-badge" class="badge badge-muted">连接中…</span>
+    <span id="store-badge" class="badge badge-muted">存储 —</span>
+    <button id="settings-btn" class="ghost small" title="打开设置面板（Esc 关闭）">⚙ 设置</button>
+  </div>
+</header>
+
+<!-- ============ 设置面板（契约 §11.4） ============ -->
+<section id="settings-panel" class="settings-panel hidden" aria-hidden="true" role="dialog" aria-label="设置">
+  <div class="settings-card">
+    <div class="settings-head">
+      <h2>设置</h2>
+      <span class="hint">改动保存后立即对下一次审核生效</span>
+      <button id="settings-close" class="ghost small">关闭</button>
+    </div>
+
+    <div class="settings-body">
+      <fieldset class="settings-group">
+        <legend>运行模式</legend>
+        <label class="field"><span>运行模式</span>
+          <select id="set-mode">
+            <option value="offline">离线规则引擎（不调用外部服务）</option>
+            <option value="llm">在线模型（LLM，需 API Key）</option>
+          </select>
+          <span class="field-error" data-error-for="mode"></span>
+        </label>
+        <p class="hint" id="set-mode-hint"></p>
+      </fieldset>
+
+      <fieldset class="settings-group">
+        <legend>模型接入</legend>
+        <label class="field"><span>API Key（只写不读）</span>
+          <input type="password" id="set-api-key" autocomplete="off" placeholder="留空 = 保持不变">
+          <span class="field-error" data-error-for="api_key"></span>
+        </label>
+        <label class="field inline"><input type="checkbox" id="set-api-key-clear"><span>清除已保存的 API Key</span></label>
+        <p class="hint" id="set-api-key-hint"></p>
+        <label class="field"><span>Base URL</span>
+          <input type="text" id="set-base-url" placeholder="https://api.deepseek.com/v1">
+          <span class="field-error" data-error-for="base_url"></span>
+        </label>
+        <label class="field"><span>模型名</span>
+          <input type="text" id="set-model" placeholder="deepseek-chat">
+          <span class="field-error" data-error-for="model"></span>
+        </label>
+        <div class="row">
+          <label class="field"><span>温度（0~2）</span>
+            <input type="number" id="set-temperature" min="0" max="2" step="0.1">
+            <span class="field-error" data-error-for="temperature"></span>
+          </label>
+          <label class="field"><span>max_tokens（256~32000）</span>
+            <input type="number" id="set-max-tokens" min="256" max="32000" step="1">
+            <span class="field-error" data-error-for="max_tokens"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="settings-group">
+        <legend>流程与并行</legend>
+        <div class="row">
+          <label class="field"><span>Agent 超时（秒，1~600）</span>
+            <input type="number" id="set-timeout" min="1" max="600" step="1">
+            <span class="field-error" data-error-for="agent_timeout"></span>
+          </label>
+          <label class="field"><span>超时重试（0~5）</span>
+            <input type="number" id="set-timeout-retries" min="0" max="5" step="1">
+            <span class="field-error" data-error-for="timeout_retries"></span>
+          </label>
+          <label class="field"><span>打回上限（0~5）</span>
+            <input type="number" id="set-redo-retries" min="0" max="5" step="1">
+            <span class="field-error" data-error-for="redo_max_retries"></span>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field inline"><input type="checkbox" id="set-parallel"><span>并行执行并行组</span></label>
+          <label class="field"><span>并行线程数（1~16）</span>
+            <input type="number" id="set-workers" min="1" max="16" step="1">
+            <span class="field-error" data-error-for="max_workers"></span>
+          </label>
+          <label class="field"><span>OCR</span>
+            <select id="set-ocr">
+              <option value="auto">auto（按文件名/内容自动判定）</option>
+              <option value="always">always</option>
+              <option value="never">never</option>
+            </select>
+            <span class="field-error" data-error-for="enable_ocr"></span>
+          </label>
+          <label class="field inline"><input type="checkbox" id="set-compliance"><span>启用合规审查</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="settings-group">
+        <legend>提示词版本</legend>
+        <label class="field"><span>默认版本</span>
+          <select id="set-prompt-version"></select>
+          <span class="field-error" data-error-for="default_prompt_version"></span>
+        </label>
+        <p class="hint" id="set-prompt-versions-available"></p>
+      </fieldset>
+
+      <fieldset class="settings-group">
+        <legend>只读信息</legend>
+        <dl id="settings-readonly" class="settings-readonly"></dl>
+      </fieldset>
+    </div>
+
+    <div class="settings-foot">
+      <span class="hint" id="settings-status"></span>
+      <button id="settings-test" class="ghost">测试连接</button>
+      <button id="settings-reset" class="ghost">恢复默认</button>
+      <button id="settings-save" class="primary">保存</button>
+    </div>
+  </div>
+</section>
+
+<div id="capability-banner" class="banner hidden" role="status"></div>
+
+<main>
+  <!-- ============ 上传区 ============ -->
+  <section class="card fade-up" id="upload-card" style="--fade-i:0">
+    <div class="card-head">
+      <h2>1 · 上传合同</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="file" role="tab">文件上传</button>
+        <button class="tab" data-tab="text" role="tab">粘贴文本</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="file">
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input type="file" id="file-input" accept=".txt,.md,.docx,.pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff" hidden>
+        <strong>点击选择文件</strong> 或把文件拖到这里
+        <span class="hint" id="suffix-hint">支持 .txt / .md / .docx / .pdf / 图片（扫描件）</span>
+        <span class="filename" id="picked-file"></span>
+      </label>
+    </div>
+
+    <div class="tab-panel hidden" data-panel="text">
+      <textarea id="text-input" rows="12" placeholder="把合同正文粘贴到这里……"></textarea>
+    </div>
+
+    <div class="row">
+      <label class="field">
+        <span>标准条款模板</span>
+        <select id="template-select">
+          <option value="">内置默认模板</option>
+        </select>
+      </label>
+      <label class="field grow">
+        <span>文件名（粘贴文本时用于报告标题）</span>
+        <input type="text" id="filename-input" value="pasted_contract.txt">
+      </label>
+      <button id="submit-btn" class="primary">开始审核</button>
+    </div>
+    <p class="hint" id="upload-status"></p>
+  </section>
+
+  <!-- ============ 结果区 ============ -->
+  <section id="result-root" class="hidden">
+
+    <!-- 结果区工具条：返回来源位置 / 标明本次是"刚提交"还是"历史记录" -->
+    <div class="result-toolbar" id="result-toolbar">
+      <button id="result-back-btn" class="ghost small">← 返回审核记录</button>
+      <span id="result-origin" class="hint"></span>
+      <a id="result-top-link" class="link-btn" href="#">回到顶部</a>
+    </div>
+
+    <section class="card" id="overview-card">
+      <div class="card-head">
+        <h2>2 · 审核结论</h2>
+        <a id="report-html-link" class="link-btn" target="_blank" rel="noopener">打开 HTML 报告（可打印为 PDF）</a>
+      </div>
+      <div class="grid-4">
+        <div class="stat"><span class="stat-label">合同类型</span><strong id="st-type">—</strong><small id="st-confidence">—</small></div>
+        <div class="stat"><span class="stat-label">流程状态</span><strong id="st-state">—</strong><small id="st-mode">—</small></div>
+        <div class="stat"><span class="stat-label">风险分布</span><strong id="st-risks">—</strong><small id="st-redo">—</small></div>
+        <div class="stat"><span class="stat-label">审核编号</span><strong id="st-id" class="mono">—</strong><small id="st-time">—</small></div>
+      </div>
+      <div id="warnings-box" class="warn-box hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>3 · 关键要素抽取</h2>
+      <table class="data-table" id="elements-table">
+        <thead><tr><th>要素</th><th>取值</th><th>原文位置</th><th>置信度</th><th>说明</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint" id="elements-missing"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>4 · 风险识别与反馈标注</h2>
+        <span class="hint">逐条点击「正确 / 错误」；判为错误时必须选择错误类型（漏报/误报/等级错误/建议不合适）并可补充建议关键词 → 写入反馈库，供反馈学习 Agent 分类生成规则更新建议</span>
+      </div>
+      <table class="data-table" id="risks-table">
+        <thead><tr><th>条款</th><th>类型</th><th>等级</th><th>依据与建议</th><th>置信度</th><th>标注（用于模型优化）</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint" id="risks-empty"></p>
+      <div class="row end">
+        <button id="export-feedback-btn" class="ghost">导出反馈 JSON（§5.4 格式）</button>
+        <button id="learn-feedback-btn" class="ghost">触发反馈学习 Agent</button>
+        <span class="hint" id="feedback-status"></span>
+      </div>
+      <div id="learn-output" class="code-box hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>5 · 标准条款比对</h2>
+      <div class="chips" id="compare-chips"></div>
+      <table class="data-table" id="compare-table">
+        <thead><tr><th>标准条款</th><th>状态</th><th>合同条款</th><th>法律依据</th><th>建议</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>6 · 合规审查结论</h2>
+      <div id="compliance-box" class="compliance-box"></div>
+    </section>
+
+    <section class="card">
+      <h2>7 · 跨条款冲突</h2>
+      <div class="chips" id="cross-chips"></div>
+      <div id="cross-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>8 · 多轮对话修改建议</h2>
+      <div id="revise-history" class="chat"></div>
+      <div class="row">
+        <input type="text" id="revise-input" class="grow" placeholder="例如：把第 8 条的无限责任改成不超过合同金额 20%">
+        <button id="revise-btn" class="primary">发送修改要求</button>
+      </div>
+      <p class="hint" id="revise-status"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>9 · 报告导出</h2>
+        <span class="hint">HTML 报告自带打印按钮，浏览器 Ctrl+P 即可存为 PDF</span>
+      </div>
+      <div class="row">
+        <a id="report-md-link" class="link-btn" download>下载 Markdown 报告</a>
+        <a id="report-html-link-2" class="link-btn" target="_blank" rel="noopener">打开 HTML 报告</a>
+        <button id="print-btn" class="ghost">打印 / 保存为 PDF</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ 历史 & 指标 ============ -->
+  <section class="card fade-up" style="--fade-i:1">
+    <div class="card-head">
+      <h2>审核记录</h2>
+      <button id="refresh-history" class="ghost small">刷新</button>
+    </div>
+    <table class="data-table" id="history-table">
+      <thead><tr><th>审核编号</th><th>文件</th><th>类型</th><th>状态</th><th>风险</th><th>时间</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint" id="history-error"></p>
+    <p class="hint" id="history-empty">暂无审核记录</p>
+  </section>
+
+  <section class="card fade-up" style="--fade-i:2">
+    <div class="card-head">
+      <h2>评测指标（out/eval/metrics.json）</h2>
+      <button id="refresh-metrics" class="ghost small">刷新</button>
+    </div>
+    <div id="metrics-box" class="metrics-box">尚未加载</div>
+  </section>
+</main>
+
+<footer class="footer">
+  零第三方依赖 · stdlib http.server · 原生 JS/CSS（无 CDN、无构建步骤）
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

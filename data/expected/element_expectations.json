@@ -1,0 +1,68 @@
+{
+  "sample_purchase_server.txt": {
+    "contract_type": "采购合同",
+    "fields": {
+      "party_a": "北京华信数据科技有限公司",
+      "party_b": "天津远洋伺服器制造有限公司",
+      "sign_date": "2025-04-17",
+      "amount": "人民币360万元",
+      "performance_period": "自2025年4月17日起三年",
+      "dispute_resolution": "向乙方所在地人民法院提起诉讼"
+    }
+  },
+  "sample_nda.txt": {
+    "contract_type": "保密协议",
+    "fields": {
+      "party_a": "北京华信数据科技有限公司",
+      "party_b": "上海澜图信息技术有限公司",
+      "sign_date": "2025-03-20",
+      "amount": null,
+      "performance_period": "自2025年3月20日起五年",
+      "dispute_resolution": "向乙方所在地人民法院提起诉讼"
+    }
+  },
+  "sample_outsourcing.txt": {
+    "contract_type": "服务外包合同",
+    "fields": {
+      "party_a": "北京华信数据科技有限公司",
+      "party_b": "成都远景软件服务有限公司",
+      "sign_date": "2025-03-25",
+      "amount": "人民币240万元",
+      "performance_period": "2025年4月1日至2027年3月31日",
+      "dispute_resolution": null
+    }
+  },
+  "sample_labor.txt": {
+    "contract_type": "劳动合同",
+    "fields": {
+      "party_a": "北京华信数据科技有限公司",
+      "party_b": "赵启明",
+      "sign_date": "2025-03-28",
+      "amount": null,
+      "performance_period": "2025年4月1日至2028年3月31日",
+      "dispute_resolution": "向人民法院提起诉讼"
+    }
+  },
+  "sample_sales_clean.txt": {
+    "contract_type": "销售合同",
+    "fields": {
+      "party_a": "北京华信数据科技有限公司",
+      "party_b": "天津远洋伺服器制造有限公司",
+      "sign_date": "2025-03-15",
+      "amount": "人民币120万元",
+      "performance_period": null,
+      "dispute_resolution": null
+    }
+  },
+  "sample_ocr_dirty.txt": {
+    "contract_type": "采购合同",
+    "fields": {
+      "party_a": "北京华信数据科技有限公司",
+      "party_b": "天津远洋伺服器制造有限公司",
+      "sign_date": "2025-03-18",
+      "amount": "人民币180万元",
+      "performance_period": null,
+      "dispute_resolution": "向乙方所在地人民法院提起诉讼"
+    }
+  }
+}

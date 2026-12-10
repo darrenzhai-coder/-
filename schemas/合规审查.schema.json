@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "required": [
+    "agent_name",
+    "status",
+    "confidence",
+    "output",
+    "errors",
+    "warnings"
+  ],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "const": "合规审查Agent"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "成功",
+        "失败",
+        "需重做"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "compliance_issues",
+        "overall_compliance",
+        "risk_alert"
+      ],
+      "properties": {
+        "compliance_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "clause_id",
+              "issue",
+              "legal_basis",
+              "suggestion"
+            ],
+            "properties": {
+              "clause_id": {
+                "type": "string"
+              },
+              "issue": {
+                "type": "string"
+              },
+              "legal_basis": {
+                "type": "string"
+              },
+              "suggestion": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": "string",
+                "nullable": true
+              },
+              "severity": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "高",
+                  "中",
+                  "低",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "overall_compliance": {
+          "type": "string"
+        },
+        "risk_alert": {
+          "type": "string"
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "合规审查Agent 输出 Schema",
+  "description": "统一 envelope：agent_name / status / confidence / output / errors / warnings。required 只要求键存在，允许值为 null（规范要求缺失填 null 并标注未识别）。"
+}

@@ -1,0 +1,118 @@
+{
+  "type": "object",
+  "required": [
+    "agent_name",
+    "status",
+    "confidence",
+    "output",
+    "errors",
+    "warnings"
+  ],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "const": "文档解析与条款切分Agent"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "成功",
+        "失败",
+        "需重做"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "clauses",
+        "definitions",
+        "parse_issues"
+      ],
+      "properties": {
+        "clauses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "clause_id",
+              "title",
+              "content",
+              "position",
+              "cross_references"
+            ],
+            "properties": {
+              "clause_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string",
+                "nullable": true
+              },
+              "content": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string",
+                "nullable": true
+              },
+              "cross_references": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "definitions": {
+          "type": "object"
+        },
+        "parse_issues": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "object"
+            ]
+          }
+        },
+        "anomaly": {
+          "type": "boolean"
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "文档解析与条款切分Agent 输出 Schema",
+  "description": "统一 envelope：agent_name / status / confidence / output / errors / warnings。required 只要求键存在，允许值为 null（规范要求缺失填 null 并标注未识别）。"
+}

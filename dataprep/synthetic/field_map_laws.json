@@ -1,0 +1,7 @@
+{
+  "_synthetic": true,
+  "_note": "合成字段映射示例：法条语料用 title 作 clause_id、text 作正文。真实法条数据集的字段名需按实际下载内容核实后另写映射表。",
+  "text": "text",
+  "clause_id": "title",
+  "doc_id": "title"
+}

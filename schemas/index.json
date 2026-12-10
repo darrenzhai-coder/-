@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "agents": {
+    "文档解析与条款切分Agent": {
+      "file": "文档解析_条款切分.schema.json",
+      "title": "文档解析与条款切分Agent 输出 Schema"
+    },
+    "OCR后处理Agent": {
+      "file": "OCR后处理.schema.json",
+      "title": "OCR后处理Agent 输出 Schema"
+    },
+    "合同类型分类Agent": {
+      "file": "合同类型分类.schema.json",
+      "title": "合同类型分类Agent 输出 Schema"
+    },
+    "关键要素抽取Agent": {
+      "file": "关键要素抽取.schema.json",
+      "title": "关键要素抽取Agent 输出 Schema"
+    },
+    "风险识别与分级Agent": {
+      "file": "风险识别_分级.schema.json",
+      "title": "风险识别与分级Agent 输出 Schema"
+    },
+    "标准条款比对Agent": {
+      "file": "标准条款比对.schema.json",
+      "title": "标准条款比对Agent 输出 Schema"
+    },
+    "合规审查Agent": {
+      "file": "合规审查.schema.json",
+      "title": "合规审查Agent 输出 Schema"
+    },
+    "报告生成Agent": {
+      "file": "报告生成.schema.json",
+      "title": "报告生成Agent 输出 Schema"
+    },
+    "质量校验Agent": {
+      "file": "质量校验.schema.json",
+      "title": "质量校验Agent 输出 Schema"
+    },
+    "多轮修改建议Agent": {
+      "file": "多轮修改建议.schema.json",
+      "title": "多轮修改建议Agent 输出 Schema"
+    },
+    "反馈学习Agent": {
+      "file": "反馈学习.schema.json",
+      "title": "反馈学习Agent 输出 Schema"
+    }
+  }
+}

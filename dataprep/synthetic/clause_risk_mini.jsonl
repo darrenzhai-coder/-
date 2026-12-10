@@ -1,0 +1,4 @@
+{"contract_id": "SYN-C1", "clause_id": "第6条", "clause_text": "乙方对因履行本合同产生的一切损失承担无限赔偿责任，且不设赔偿上限。", "risk_label": "无限责任", "severity": "高"}
+{"contract_id": "SYN-C1", "clause_id": "第9条", "clause_text": "甲方有权随时单方解除本合同且无需承担任何责任。", "risk_label": "Unlimited Liability", "severity": "High"}
+{"contract_id": "SYN-C2", "clause_id": "第3条", "clause_text": "验收标准由甲方另行确定。", "risk_label": "完全未知的外部标签X", "severity": "未知等级"}
+{"contract_id": "SYN-C3", "clause_id": "第11条", "clause_text": "双方应友好协商解决争议。", "risk_label": "", "severity": "中"}

@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "required": [
+    "agent_name",
+    "status",
+    "confidence",
+    "output",
+    "errors",
+    "warnings"
+  ],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "const": "报告生成Agent"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "成功",
+        "失败",
+        "需重做"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "report_markdown",
+        "sections",
+        "report_html"
+      ],
+      "properties": {
+        "report_markdown": {
+          "type": "string"
+        },
+        "report_html": {
+          "type": "string"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "statistics": {
+          "type": "object"
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "报告生成Agent 输出 Schema",
+  "description": "统一 envelope：agent_name / status / confidence / output / errors / warnings。required 只要求键存在，允许值为 null（规范要求缺失填 null 并标注未识别）。"
+}

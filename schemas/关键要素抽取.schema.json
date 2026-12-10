@@ -1,0 +1,223 @@
+{
+  "type": "object",
+  "required": [
+    "agent_name",
+    "status",
+    "confidence",
+    "output",
+    "errors",
+    "warnings"
+  ],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "const": "关键要素抽取Agent"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "成功",
+        "失败",
+        "需重做"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "parties",
+        "sign_date",
+        "amount",
+        "performance_period",
+        "dispute_resolution",
+        "missing_fields"
+      ],
+      "properties": {
+        "parties": {
+          "type": "object",
+          "required": [
+            "party_a",
+            "party_b"
+          ],
+          "properties": {
+            "party_a": {
+              "type": "object",
+              "nullable": true,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "position": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                },
+                "note": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            },
+            "party_b": {
+              "type": "object",
+              "nullable": true,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "position": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                },
+                "note": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        },
+        "sign_date": {
+          "type": "object",
+          "nullable": true,
+          "properties": {
+            "value": {
+              "type": "string",
+              "nullable": true
+            },
+            "position": {
+              "type": "string",
+              "nullable": true
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "note": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        },
+        "amount": {
+          "type": "object",
+          "nullable": true,
+          "properties": {
+            "value": {
+              "type": "string",
+              "nullable": true
+            },
+            "position": {
+              "type": "string",
+              "nullable": true
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "note": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        },
+        "performance_period": {
+          "type": "object",
+          "nullable": true,
+          "properties": {
+            "value": {
+              "type": "string",
+              "nullable": true
+            },
+            "position": {
+              "type": "string",
+              "nullable": true
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "note": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        },
+        "dispute_resolution": {
+          "type": "object",
+          "nullable": true,
+          "properties": {
+            "value": {
+              "type": "string",
+              "nullable": true
+            },
+            "position": {
+              "type": "string",
+              "nullable": true
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "note": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "关键要素抽取Agent 输出 Schema",
+  "description": "统一 envelope：agent_name / status / confidence / output / errors / warnings。required 只要求键存在，允许值为 null（规范要求缺失填 null 并标注未识别）。"
+}

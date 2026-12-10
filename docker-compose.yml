@@ -1,0 +1,20 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: contract-review-web:1.0.0
+    container_name: contract-review-web
+    command: ["python", "-m", "webapp.server", "--host", "0.0.0.0", "--port", "8000", "--offline", "--db", "/app/out/app.db"]
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: Asia/Shanghai
+      # LLM 模式（去掉 --offline 并填入 Key 即可切换）
+      # CONTRACT_LLM_API_KEY: "sk-xxx"
+      # CONTRACT_LLM_MODEL: "deepseek-chat"
+      # CONTRACT_LLM_BASE_URL: "https://api.deepseek.com/v1"
+    volumes:
+      - ./out:/app/out          # 审核记录 SQLite、反馈导出、报告落盘
+      - ./data:/app/data:ro     # 标准条款模板只读挂载
+    restart: unless-stopped

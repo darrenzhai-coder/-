@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "required": [
+    "agent_name",
+    "status",
+    "confidence",
+    "output",
+    "errors",
+    "warnings"
+  ],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "const": "多轮修改建议Agent"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "成功",
+        "失败",
+        "需重做"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "clause_id",
+        "original_text",
+        "modified_text",
+        "reason",
+        "conflicts",
+        "version",
+        "need_clarification"
+      ],
+      "properties": {
+        "clause_id": {
+          "type": "string",
+          "nullable": true
+        },
+        "original_text": {
+          "type": "string",
+          "nullable": true
+        },
+        "modified_text": {
+          "type": "string",
+          "nullable": true
+        },
+        "reason": {
+          "type": "string"
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "clause_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "alternative": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "need_clarification": {
+          "type": "boolean"
+        },
+        "rollback_to": {
+          "type": "integer",
+          "nullable": true
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "多轮修改建议Agent 输出 Schema",
+  "description": "统一 envelope：agent_name / status / confidence / output / errors / warnings。required 只要求键存在，允许值为 null（规范要求缺失填 null 并标注未识别）。"
+}

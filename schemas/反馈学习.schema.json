@@ -1,0 +1,156 @@
+{
+  "type": "object",
+  "required": [
+    "agent_name",
+    "status",
+    "confidence",
+    "output",
+    "errors",
+    "warnings"
+  ],
+  "properties": {
+    "agent_name": {
+      "type": "string",
+      "const": "反馈学习Agent"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "成功",
+        "失败",
+        "需重做"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "feedback_summary",
+        "error_patterns",
+        "rule_updates",
+        "need_human_review"
+      ],
+      "properties": {
+        "feedback_summary": {
+          "type": "object",
+          "required": [
+            "total",
+            "correct",
+            "wrong"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wrong": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "error_patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "risk_type",
+              "issue",
+              "suggestion",
+              "confidence"
+            ],
+            "properties": {
+              "risk_type": {
+                "type": "string"
+              },
+              "issue": {
+                "type": "string",
+                "enum": [
+                  "漏报",
+                  "误报",
+                  "等级错误",
+                  "建议不合适"
+                ]
+              },
+              "suggestion": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              }
+            }
+          }
+        },
+        "rule_updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "risk_type",
+              "new_keywords",
+              "version"
+            ],
+            "properties": {
+              "risk_type": {
+                "type": "string"
+              },
+              "new_keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "version": {
+                "type": "string"
+              },
+              "effect": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "need_human_review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "反馈学习Agent 输出 Schema",
+  "description": "统一 envelope：agent_name / status / confidence / output / errors / warnings。required 只要求键存在，允许值为 null（规范要求缺失填 null 并标注未识别）。"
+}

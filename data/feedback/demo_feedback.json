@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "risk_type": "赔偿上限缺失",
+      "verdict": "错误",
+      "error_type": "漏报",
+      "sample": "sample_purchase_server.txt",
+      "clause_id": "全文",
+      "note": "第6条约定乙方承担无限赔偿责任，全文未设赔偿上限，引擎未识别为缺失",
+      "suggested_keywords": ["无限赔偿责任", "一切损失", "可得利益损失"]
+    },
+    {
+      "risk_type": "不可抗力缺失",
+      "verdict": "错误",
+      "error_type": "漏报",
+      "sample": "sample_nda.txt",
+      "clause_id": "全文",
+      "note": "协议全文未约定不可抗力条款，引擎未识别",
+      "suggested_keywords": ["不可抗力", "互不承担违约责任"]
+    },
+    {
+      "risk_type": "争议解决缺失",
+      "verdict": "错误",
+      "error_type": "漏报",
+      "sample": "sample_outsourcing.txt",
+      "clause_id": "全文",
+      "note": "合同全文既无诉讼管辖条款也无仲裁条款，引擎未识别",
+      "suggested_keywords": ["人民法院", "仲裁委员会", "管辖"]
+    },
+    {
+      "risk_type": "付款条件不合理",
+      "verdict": "错误",
+      "error_type": "漏报",
+      "sample": "sample_outsourcing.txt",
+      "clause_id": "第3条",
+      "note": "第3.2条约定验收合格后120日一次性付款，账期超过90日，引擎未识别",
+      "suggested_keywords": ["120日", "验收合格后一次性支付", "付款期限"]
+    },
+    {
+      "risk_type": "管辖不利",
+      "verdict": "错误",
+      "error_type": "误报",
+      "sample": "sample_sales_clean.txt",
+      "clause_id": "第12条",
+      "note": "第12条仅为补充协议与合同份数条款，不含任何管辖约定，被误判为管辖不利",
+      "suggested_keywords": []
+    },
+    {
+      "risk_type": "自动续约",
+      "verdict": "错误",
+      "error_type": "误报",
+      "sample": "sample_outsourcing.txt",
+      "clause_id": "第2条",
+      "note": "第2.2条已明确约定“服务期限届满，本合同即行终止；双方需继续合作的，应另行签订书面合同”，仍被误判为自动续约",
+      "suggested_keywords": ["不自动续期"]
+    },
+    {
+      "risk_type": "保密义务过宽",
+      "verdict": "错误",
+      "error_type": "误报",
+      "sample": "sample_labor.txt",
+      "clause_id": "第8条",
+      "note": "第8.2条保密期限为离职后三年，且保密信息以书面标注为限，属合理范围，不应判为过宽",
+      "suggested_keywords": ["以书面标注", "三年"]
+    },
+    {
+      "risk_type": "违约金过高",
+      "verdict": "错误",
+      "error_type": "等级错误",
+      "sample": "sample_labor.txt",
+      "clause_id": "第7条",
+      "note": "第7.3条竞业限制违约金为年工资总额的300%，属知识产权与劳动权益重大不利，应判为高，引擎判为中",
+      "suggested_keywords": ["百分之三百", "壹佰万元整"]
+    },
+    {
+      "risk_type": "验收标准模糊",
+      "verdict": "错误",
+      "error_type": "等级错误",
+      "sample": "sample_outsourcing.txt",
+      "clause_id": "第6条",
+      "note": "第6.2条验收标准由甲方单方确定，属验收标准模糊，应判为中，引擎判为低",
+      "suggested_keywords": ["以甲方单方确定的标准为准", "另行协商"]
+    },
+    {
+      "risk_type": "知识产权归属不清",
+      "verdict": "错误",
+      "error_type": "建议不合适",
+      "sample": "sample_purchase_server.txt",
+      "clause_id": "第8条",
+      "note": "引擎建议为“建议删除第8条”，未给出可执行的修改口径，应改为约定双方各自既有成果归属并限定二次开发成果的使用范围",
+      "suggested_keywords": ["知识产权全部归甲方所有", "二次开发成果"]
+    }
+  ]
+}

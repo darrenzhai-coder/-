@@ -1,0 +1,72 @@
+{
+  "_synthetic": true,
+  "_note": "合成夹具：结构仿 SQuAD 风格（data[].paragraphs[].qas[]），内容全部为虚构，与真实 CUAD 数据无关。仅用于验证 dataprep/unify.py 的 cuad_squad 适配器。",
+  "version": "synthetic-mini-1",
+  "data": [
+    {
+      "title": "SYN-001",
+      "paragraphs": [
+        {
+          "context": "第一条 不可抗力。因地震、洪水、疫情、战争等不可抗力致使一方不能履行本合同的，该方应在不可抗力发生后十五日内书面通知对方并提供有效证明。第二条 赔偿上限。赔偿总额以合同总金额的百分之二十为限。",
+          "qas": [
+            {
+              "id": "q1",
+              "question": "合成条款类别：不可抗力",
+              "answers": [
+                {
+                  "text": "因地震、洪水、疫情、战争等不可抗力致使一方不能履行本合同的，该方应在不可抗力发生后十五日内书面通知对方并提供有效证明。",
+                  "answer_start": 8
+                }
+              ],
+              "is_impossible": false
+            },
+            {
+              "id": "q2",
+              "question": "合成条款类别：不存在的类别",
+              "answers": [],
+              "is_impossible": true
+            },
+            {
+              "id": "q3",
+              "question": "合成条款类别：赔偿上限",
+              "answers": [
+                {
+                  "text": "赔偿总额以合同总金额的百分之二十为限。",
+                  "answer_start": 82
+                }
+              ],
+              "is_impossible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SYN-002",
+      "paragraphs": [
+        {
+          "context": "第五条 管辖。任何一方均可向乙方所在地人民法院提起诉讼。",
+          "qas": [
+            {
+              "id": "q1",
+              "question": "合成条款类别：管辖",
+              "answers": [
+                {
+                  "text": "任何一方均可向乙方所在地人民法院提起诉讼。",
+                  "answer_start": 6
+                }
+              ],
+              "is_impossible": false
+            },
+            {
+              "id": "q2",
+              "question": "合成条款类别：无答案示例",
+              "answers": [],
+              "is_impossible": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
